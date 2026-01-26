@@ -3,9 +3,10 @@ import { useState, useEffect } from 'react';
 import authService from './services/authService';
 
 // Pages
+import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
+import Dashboard from './pages/StudentDashboard';
 import EmailVerification from './pages/EmailVerification';
 import NotFound from './pages/NotFound';
 
@@ -44,6 +45,14 @@ function App() {
       <Routes>
         {/* Public Routes */}
         <Route
+        path='/landing'
+        element={
+            <PublicRoute isAuthenticated={isAuthenticated}>
+              <LandingPage/>
+            </PublicRoute>
+          }
+        />
+        <Route
           path="/login"
           element={
             <PublicRoute isAuthenticated={isAuthenticated}>
@@ -75,11 +84,9 @@ function App() {
         <Route
           path="/"
           element={
-            isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
-            ) : (
-              <Navigate to="/login" replace />
-            )
+            <PublicRoute isAuthenticated={isAuthenticated}>
+              <LandingPage />
+            </PublicRoute>
           }
         />
 

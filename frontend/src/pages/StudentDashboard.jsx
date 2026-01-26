@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import authService from '../services/authService';
 
-function Dashboard({ setIsAuthenticated }) {
+function StudentDashboard({ setIsAuthenticated }) {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -210,4 +210,4 @@ function Dashboard({ setIsAuthenticated }) {
   );
 }
 
-export default Dashboard;
+export default StudentDashboard;
